@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-export const TrackSchema = z.object({
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- schema is the source of truth for the inferred type below
+const TrackSchema = z.object({
   id: z.string(),
   title: z.string(),
   duration: z.string(), // Format: "MM:SS"

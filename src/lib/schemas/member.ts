@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-export const MemberSchema = z.object({
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- schema is the source of truth for the inferred type below
+const MemberSchema = z.object({
   slug: z.string(),
   name: z.string(),
   role: z.string(),

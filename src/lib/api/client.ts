@@ -61,15 +61,7 @@ export async function getFestivals(): Promise<Festival[]> {
   return apiRequest<Festival[]>("/festivals");
 }
 
-export async function getFestivalBySlug(slug: string): Promise<Festival> {
-  return apiRequest<Festival>(`/festivals/${slug}`);
-}
-
 // Tracks API
 export async function getTracks(): Promise<Track[]> {
   return apiRequest<Track[]>("/tracks");
-}
-
-export async function getTrackById(id: string): Promise<Track> {
-  return apiRequest<Track>(`/tracks/${id}`);
 }

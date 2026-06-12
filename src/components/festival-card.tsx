@@ -5,6 +5,10 @@ import { Calendar, MapPin, Play, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
 import { Festival } from "@/lib/schemas/festival";
+import {
+  festivalStatusLabels,
+  festivalStatusStyles,
+} from "@/lib/festival-status";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +17,55 @@ import { EnhancedImage } from "@/components/enhanced-image";
 interface FestivalCardProps {
   festival: Festival;
   index?: number;
+}
+
+const formatDate = (dateString: string) => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+};
+
+function getPrimaryImage(festival: Festival) {
+  const firstPhoto = festival.photos[0];
+  if (!firstPhoto) return festival.videos[0]?.thumbnail;
+  return typeof firstPhoto === "string" ? firstPhoto : firstPhoto.url;
+}
+
+function FestivalCardImage({ festival }: { festival: Festival }) {
+  const primaryImage = getPrimaryImage(festival);
+  if (!primaryImage) return null;
+
+  return (
+    <div className="relative aspect-[16/10] overflow-hidden">
+      <EnhancedImage
+        src={primaryImage}
+        alt={festival.name}
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        aspectRatio="auto"
+        showHoverEffect={false}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+      {/* Status Badge */}
+      <div className="absolute top-4 left-4">
+        <Badge className={`${festivalStatusStyles[festival.status]} border`}>
+          {festivalStatusLabels[festival.status]}
+        </Badge>
+      </div>
+
+      {/* Play Button Overlay */}
+      {festival.videos.length > 0 && (
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="h-16 w-16 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center">
+            <Play className="h-6 w-6 text-primary-foreground ml-1" />
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function FestivalCard({ festival, index = 0 }: FestivalCardProps) {
@@ -30,34 +83,6 @@ export function FestivalCard({ festival, index = 0 }: FestivalCardProps) {
     },
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  };
-
-  const getStatusColor = (status: Festival["status"]) => {
-    switch (status) {
-      case "upcoming":
-        return "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20";
-      case "completed":
-        return "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/20";
-      case "cancelled":
-        return "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20";
-      default:
-        return "bg-muted text-muted-foreground";
-    }
-  };
-
-  const primaryImage = festival.photos[0]
-    ? typeof festival.photos[0] === "string"
-      ? festival.photos[0]
-      : festival.photos[0].url
-    : festival.videos[0]?.thumbnail;
-
   return (
     <motion.div
       variants={cardVariants}
@@ -68,39 +93,7 @@ export function FestivalCard({ festival, index = 0 }: FestivalCardProps) {
       transition={{ duration: 0.3 }}
     >
       <Card className="overflow-hidden group cursor-pointer h-full">
-        {/* Featured Image */}
-        {primaryImage && (
-          <div className="relative aspect-[16/10] overflow-hidden">
-            <EnhancedImage
-              src={primaryImage}
-              alt={festival.name}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              aspectRatio="auto"
-              showHoverEffect={false}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-            {/* Status Badge */}
-            <div className="absolute top-4 left-4">
-              <Badge className={`${getStatusColor(festival.status)} border`}>
-                {festival.status === "upcoming"
-                  ? "Upcoming"
-                  : festival.status === "completed"
-                    ? "Completed"
-                    : "Cancelled"}
-              </Badge>
-            </div>
-
-            {/* Play Button Overlay */}
-            {festival.videos.length > 0 && (
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="h-16 w-16 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center">
-                  <Play className="h-6 w-6 text-primary-foreground ml-1" />
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+        <FestivalCardImage festival={festival} />
 
         <CardHeader className="pb-3">
           <div className="space-y-2">
