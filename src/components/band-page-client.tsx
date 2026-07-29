@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Users, Music, Calendar, Award } from "lucide-react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { type Member } from "@/lib/schemas/member";
@@ -9,17 +9,14 @@ import { MemberCard } from "@/components/member-card";
 
 interface BandPageClientProps {
   members: Member[];
+  storyParagraphs: string[];
 }
 
-export function BandPageClient({ members }: BandPageClientProps) {
+export function BandPageClient({
+  members,
+  storyParagraphs,
+}: BandPageClientProps) {
   const t = useTranslations();
-
-  const stats = [
-    { icon: Users, value: members.length.toString(), label: t("Band Members") },
-    { icon: Music, value: "6+", label: t("Years Together") },
-    { icon: Calendar, value: t("100+"), label: t("Shows Played") },
-    { icon: Award, value: "3", label: t("Albums Released") },
-  ];
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -33,26 +30,6 @@ export function BandPageClient({ members }: BandPageClientProps) {
 
   return (
     <>
-      {/* Stats */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.6 }}
-        className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16"
-      >
-        {stats.map((stat) => (
-          <motion.div
-            key={stat.label}
-            whileHover={{ scale: 1.05, y: -2 }}
-            className="text-center p-6 rounded-lg bg-muted/50 border border-border/50"
-          >
-            <stat.icon className="h-8 w-8 mx-auto mb-3 text-primary" />
-            <div className="text-2xl font-bold">{stat.value}</div>
-            <div className="text-sm text-muted-foreground">{stat.label}</div>
-          </motion.div>
-        ))}
-      </motion.div>
-
       {/* Band story */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -62,11 +39,9 @@ export function BandPageClient({ members }: BandPageClientProps) {
       >
         <h2 className="text-3xl font-bold mb-6">{t("Our Story")}</h2>
         <div className="text-lg text-muted-foreground space-y-4">
-          <p>{t("INFLOW was formed in 2018 when four passionate musicians")}</p>
-          <p>{t("Our sound blends classic rock foundations")}</p>
-          <p>
-            {t("From intimate club shows to major festival headlining slots")}
-          </p>
+          {storyParagraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       </motion.div>
 
@@ -96,22 +71,18 @@ export function BandPageClient({ members }: BandPageClientProps) {
           {t("The best way to truly understand our music")}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <motion.a
+          <Link
             href="/portfolio/festivals"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
             className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
           >
             {t("View Live Performances")}
-          </motion.a>
-          <motion.a
+          </Link>
+          <Link
             href="/music"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
             className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-border font-medium hover:bg-muted transition-colors"
           >
             {t("Listen to Our Music")}
-          </motion.a>
+          </Link>
         </div>
       </motion.div>
     </>

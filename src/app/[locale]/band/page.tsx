@@ -1,4 +1,4 @@
-import { getMembers } from "@/lib/api/client";
+import { getMembers, getSiteSettings } from "@/lib/api/client";
 import { BandPageClient } from "@/components/band-page-client";
 import { TextAnimate } from "@/components/ui/text-animate";
 import { ClientOnly } from "@/components/client-only";
@@ -7,8 +7,11 @@ import { getTranslations } from "next-intl/server";
 export default async function BandPage() {
   const t = await getTranslations();
 
-  // Fetch members from API
-  const members = await getMembers();
+  // Fetch members and band story from API
+  const [members, siteSettings] = await Promise.all([
+    getMembers(),
+    getSiteSettings(),
+  ]);
 
   return (
     <div className="min-h-screen py-24 px-4">
@@ -42,7 +45,10 @@ export default async function BandPage() {
 
         {/* Client-side interactive band component */}
         <ClientOnly>
-          <BandPageClient members={members} />
+          <BandPageClient
+            members={members}
+            storyParagraphs={siteSettings.storyParagraphs}
+          />
         </ClientOnly>
       </div>
     </div>

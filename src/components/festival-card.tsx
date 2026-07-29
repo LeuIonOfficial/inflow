@@ -28,6 +28,14 @@ const formatDate = (dateString: string) => {
   });
 };
 
+function descriptionPreview(descriptionMD: string) {
+  const firstLine = descriptionMD.split("\n")[0].trim();
+  if (!firstLine) return null;
+  return firstLine.length > 120
+    ? `${firstLine.substring(0, 120)}...`
+    : firstLine;
+}
+
 function getPrimaryImage(festival: Festival) {
   const firstPhoto = festival.photos[0];
   if (!firstPhoto) return festival.videos[0]?.thumbnail;
@@ -43,11 +51,9 @@ function FestivalCardImage({ festival }: { festival: Festival }) {
       <EnhancedImage
         src={primaryImage}
         alt={festival.name}
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        className="w-full h-full object-cover"
         aspectRatio="auto"
-        showHoverEffect={false}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
       {/* Status Badge */}
       <div className="absolute top-4 left-4">
@@ -56,12 +62,10 @@ function FestivalCardImage({ festival }: { festival: Festival }) {
         </Badge>
       </div>
 
-      {/* Play Button Overlay */}
+      {/* Video indicator */}
       {festival.videos.length > 0 && (
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="h-16 w-16 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center">
-            <Play className="h-6 w-6 text-primary-foreground ml-1" />
-          </div>
+        <div className="absolute bottom-4 right-4 h-9 w-9 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center">
+          <Play className="h-4 w-4 text-white ml-0.5" />
         </div>
       )}
     </div>
@@ -70,18 +74,18 @@ function FestivalCardImage({ festival }: { festival: Festival }) {
 
 export function FestivalCard({ festival, index = 0 }: FestivalCardProps) {
   const cardVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.9 },
+    hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
-      scale: 1,
       transition: {
-        duration: 0.6,
-        delay: index * 0.1,
-        ease: [0.4, 0, 0.2, 1] as const,
+        duration: 0.5,
+        delay: index * 0.08,
       },
     },
   };
+
+  const preview = descriptionPreview(festival.descriptionMD);
 
   return (
     <motion.div
@@ -89,17 +93,13 @@ export function FestivalCard({ festival, index = 0 }: FestivalCardProps) {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      whileHover={{ y: -8, scale: 1.02 }}
-      transition={{ duration: 0.3 }}
     >
-      <Card className="overflow-hidden group cursor-pointer h-full">
+      <Card className="overflow-hidden cursor-pointer h-full transition-shadow hover:shadow-md">
         <FestivalCardImage festival={festival} />
 
         <CardHeader className="pb-3">
           <div className="space-y-2">
-            <h3 className="text-xl font-bold group-hover:text-primary transition-colors line-clamp-2">
-              {festival.name}
-            </h3>
+            <h3 className="text-xl font-bold line-clamp-2">{festival.name}</h3>
 
             {/* Date and Location */}
             <div className="space-y-1">
@@ -128,24 +128,32 @@ export function FestivalCard({ festival, index = 0 }: FestivalCardProps) {
             </div>
 
             {/* Description Preview */}
-            <p className="text-sm text-muted-foreground line-clamp-3">
-              {festival.descriptionMD.split("\n")[0].substring(0, 120)}...
-            </p>
+            {preview && (
+              <p className="text-sm text-muted-foreground line-clamp-3">
+                {preview}
+              </p>
+            )}
 
             {/* Stats */}
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span>{festival.photos.length} Photos</span>
-              <span>{festival.videos.length} Videos</span>
-              <span>{festival.setlist.length} Songs</span>
-            </div>
+            {(festival.photos.length > 0 ||
+              festival.videos.length > 0 ||
+              festival.setlist.length > 0) && (
+              <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                {festival.photos.length > 0 && (
+                  <span>{festival.photos.length} Photos</span>
+                )}
+                {festival.videos.length > 0 && (
+                  <span>{festival.videos.length} Videos</span>
+                )}
+                {festival.setlist.length > 0 && (
+                  <span>{festival.setlist.length} Songs</span>
+                )}
+              </div>
+            )}
 
             {/* Action Buttons */}
             <div className="flex space-x-2 pt-2">
-              <Button
-                asChild
-                variant="default"
-                className="flex-1 group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-              >
+              <Button asChild variant="default" className="flex-1">
                 <Link href={`/portfolio/festivals/${festival.slug}`}>
                   View Details
                 </Link>

@@ -10,20 +10,27 @@ import {
   Instagram,
   Youtube,
   Mail,
+  type LucideIcon,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { type SiteSettings } from "@/lib/schemas/site-settings";
 
-const socialLinks = [
-  { name: "Facebook", icon: Facebook, href: "#" },
-  { name: "Twitter", icon: Twitter, href: "#" },
-  { name: "Instagram", icon: Instagram, href: "#" },
-  { name: "YouTube", icon: Youtube, href: "#" },
-];
+const SOCIAL_ICONS: Record<string, LucideIcon> = {
+  Facebook,
+  Twitter,
+  Instagram,
+  YouTube: Youtube,
+};
 
-export function Footer() {
+interface FooterProps {
+  contact: SiteSettings["contact"];
+  socials: SiteSettings["socials"];
+}
+
+export function Footer({ contact, socials }: FooterProps) {
   const t = useTranslations();
   const [email, setEmail] = React.useState("");
   const [isSubscribing, setIsSubscribing] = React.useState(false);
@@ -130,25 +137,26 @@ export function Footer() {
           <div>
             <h4 className="text-sm font-semibold mb-4">{t("Contact")}</h4>
             <div className="flex space-x-2 mb-4">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
+              {socials.map((social) => {
+                const Icon = SOCIAL_ICONS[social.platform];
+                if (!Icon) return null;
                 return (
-                  <motion.a
-                    key={social.name}
-                    href={social.href}
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
+                  <a
+                    key={social.platform}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="h-9 w-9 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground flex items-center justify-center transition-colors"
-                    aria-label={social.name}
+                    aria-label={social.platform}
                   >
                     <Icon className="h-4 w-4" />
-                  </motion.a>
+                  </a>
                 );
               })}
             </div>
             <div className="text-sm text-muted-foreground space-y-1">
-              <p>booking@inflow.md</p>
-              <p>+373 22 123 456</p>
+              <p>{contact.email}</p>
+              <p>{contact.phone}</p>
             </div>
           </div>
         </div>

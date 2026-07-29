@@ -90,7 +90,6 @@ function TrackCover({ track, className }: { track: Track; className: string }) {
         alt={track.title}
         className="w-full h-full object-cover"
         aspectRatio="1/1"
-        showHoverEffect={false}
       />
     </div>
   );

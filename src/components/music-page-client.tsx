@@ -30,7 +30,7 @@ function TrackCover({ track }: { track: Track }) {
       alt={`${track.title} cover`}
       fill
       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-      className="object-cover group-hover:scale-105 transition-transform duration-300"
+      className="object-cover"
     />
   );
 }
@@ -178,12 +178,8 @@ export function MusicPageClient({ tracks }: MusicPageClientProps) {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
         >
-          <Button
-            size="lg"
-            onClick={() => setPlaylist(tracks, 0)}
-            className="group"
-          >
-            <Play className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+          <Button size="lg" onClick={() => setPlaylist(tracks, 0)}>
+            <Play className="mr-2 h-5 w-5" />
             {t("Play All")}
           </Button>
         </motion.div>

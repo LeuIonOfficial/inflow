@@ -37,16 +37,10 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
-            <motion.div
-              whileHover={{ scale: 1.05, rotate: 5 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center space-x-2"
-            >
-              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-                <Music className="h-4 w-4 text-primary-foreground" />
-              </div>
-              <span className="text-xl font-bold text-gradient">INFLOW</span>
-            </motion.div>
+            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
+              <Music className="h-4 w-4 text-primary-foreground" />
+            </div>
+            <span className="text-xl font-bold text-gradient">INFLOW</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -57,35 +51,33 @@ export function Navbar() {
                 (item.href !== "/" && pathname.startsWith(item.href));
 
               return (
-                <Link key={item.name} href={item.href}>
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="relative px-3 py-2"
-                  >
-                    <span
-                      className={cn(
-                        "text-sm font-medium transition-colors",
-                        isActive
-                          ? "text-primary"
-                          : "text-muted-foreground hover:text-foreground"
-                      )}
-                    >
-                      {item.name}
-                    </span>
-                    {isActive && (
-                      <motion.div
-                        layoutId="navbar-indicator"
-                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full"
-                        initial={false}
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30,
-                        }}
-                      />
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className="relative px-3 py-2"
+                >
+                  <span
+                    className={cn(
+                      "text-sm font-medium transition-colors",
+                      isActive
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-foreground"
                     )}
-                  </motion.div>
+                  >
+                    {item.name}
+                  </span>
+                  {isActive && (
+                    <motion.div
+                      layoutId="navbar-indicator"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full"
+                      initial={false}
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 30,
+                      }}
+                    />
+                  )}
                 </Link>
               );
             })}

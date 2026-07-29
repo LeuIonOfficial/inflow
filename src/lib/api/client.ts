@@ -1,6 +1,7 @@
 import { type Member } from "@/lib/schemas/member";
 import { type Festival } from "@/lib/schemas/festival";
 import { type Track } from "@/lib/schemas/track";
+import { type SiteSettings } from "@/lib/schemas/site-settings";
 
 type ApiResponse<T> = {
   success: boolean;
@@ -64,4 +65,9 @@ export async function getFestivals(): Promise<Festival[]> {
 // Tracks API
 export async function getTracks(): Promise<Track[]> {
   return apiRequest<Track[]>("/tracks");
+}
+
+// Site Settings API (singleton)
+export async function getSiteSettings(): Promise<SiteSettings> {
+  return apiRequest<SiteSettings>("/site-settings");
 }

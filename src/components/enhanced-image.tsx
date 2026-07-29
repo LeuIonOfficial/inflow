@@ -9,7 +9,6 @@ interface EnhancedImageProps {
   alt: string;
   className?: string;
   aspectRatio?: "16/9" | "4/3" | "1/1" | "auto";
-  showHoverEffect?: boolean;
   priority?: boolean;
   fill?: boolean;
   sizes?: string;
@@ -20,7 +19,6 @@ export function EnhancedImage({
   alt,
   className,
   aspectRatio = "auto",
-  showHoverEffect = true,
   priority = false,
   fill = true,
   sizes = "100vw",
@@ -73,8 +71,7 @@ export function EnhancedImage({
         priority={priority}
         sizes={sizes}
         className={cn(
-          "object-cover transition-transform duration-500",
-          showHoverEffect && "hover:scale-105",
+          "object-cover transition-opacity duration-300",
           isLoaded ? "opacity-100" : "opacity-0"
         )}
         onLoad={() => setIsLoaded(true)}

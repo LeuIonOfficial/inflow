@@ -27,6 +27,11 @@ export async function getTrackById(id: string) {
   return await client.fetch(queries.trackById, { id });
 }
 
+// Site settings API function (singleton)
+export async function getSiteSettingsDoc() {
+  return await client.fetch(queries.siteSettings);
+}
+
 // Type definitions based on Sanity schema
 export interface SanityFestival {
   _id: string;
@@ -91,4 +96,28 @@ export interface SanityTrack {
   isSingle: boolean;
   genre?: string;
   description?: string;
+}
+
+// Every field is optional: the singleton doc may not exist yet, or may only
+// be partially filled in — the transformer fills gaps from defaults.
+export interface SanitySiteSettings {
+  hero?: {
+    badgeText?: string;
+    description?: string;
+    primaryCta?: { label?: string; href?: string };
+    secondaryCta?: { label?: string; href?: string };
+  };
+  promoSections?: Array<{
+    subtitle?: string;
+    title?: string;
+    description?: string;
+    ctaText?: string;
+    ctaHref?: string;
+    mediaUrl?: string;
+    mediaType?: "image" | "video";
+    layout?: "default" | "reverse" | "centered";
+  }>;
+  storyParagraphs?: string[];
+  contact?: { email?: string; phone?: string; location?: string };
+  socials?: Array<{ platform?: string; url?: string }>;
 }

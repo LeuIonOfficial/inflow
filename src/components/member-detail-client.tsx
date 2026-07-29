@@ -29,9 +29,9 @@ export function MemberDetailClient({ member }: MemberDetailClientProps) {
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <Button variant="ghost" asChild className="group">
+          <Button variant="ghost" asChild>
             <Link href="/band">
-              <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
+              <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Band
             </Link>
           </Button>
@@ -52,7 +52,6 @@ export function MemberDetailClient({ member }: MemberDetailClientProps) {
                   alt={member.name}
                   className="w-full h-full object-cover"
                   aspectRatio="auto"
-                  showHoverEffect={false}
                   priority
                 />
               </div>
@@ -132,30 +131,37 @@ export function MemberDetailClient({ member }: MemberDetailClientProps) {
             className="lg:col-span-2"
           >
             <div className="space-y-8">
-              <div>
-                <TextAnimate
-                  animation="blurInUp"
-                  by="word"
-                  className="text-3xl md:text-4xl font-bold mb-4"
-                  as="h2"
-                >
-                  {`About ${member.name.split(" ")[0] || member.name}`}
-                </TextAnimate>
-              </div>
+              {bioContent.length > 0 && (
+                <>
+                  <div>
+                    <TextAnimate
+                      animation="blurInUp"
+                      by="word"
+                      className="text-3xl md:text-4xl font-bold mb-4"
+                      as="h2"
+                    >
+                      {`About ${member.name.split(" ")[0] || member.name}`}
+                    </TextAnimate>
+                  </div>
 
-              <div className="prose prose-lg max-w-none dark:prose-invert">
-                {bioContent.map((paragraph, index) => (
-                  <motion.p
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-                    className="text-muted-foreground leading-relaxed mb-6"
-                  >
-                    {paragraph}
-                  </motion.p>
-                ))}
-              </div>
+                  <div className="prose prose-lg max-w-none dark:prose-invert">
+                    {bioContent.map((paragraph, index) => (
+                      <motion.p
+                        key={index}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.6,
+                          delay: 0.3 + index * 0.1,
+                        }}
+                        className="text-muted-foreground leading-relaxed mb-6"
+                      >
+                        {paragraph}
+                      </motion.p>
+                    ))}
+                  </div>
+                </>
+              )}
 
               {/* Call to action */}
               <motion.div

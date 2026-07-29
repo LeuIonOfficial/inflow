@@ -91,7 +91,7 @@ export function VideoEmbed({ video, className }: VideoEmbedProps) {
               src={thumbnail}
               alt={video.title}
               fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
+              className="object-cover"
             />
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-muted to-muted-foreground/20 flex items-center justify-center">
@@ -100,17 +100,13 @@ export function VideoEmbed({ video, className }: VideoEmbedProps) {
           )}
 
           {/* Overlay */}
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300" />
+          <div className="absolute inset-0 bg-black/20" />
 
           {/* Play Button */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <motion.div
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              className="h-20 w-20 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center shadow-2xl"
-            >
+            <div className="h-20 w-20 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center shadow-2xl transition-transform duration-200 group-hover:scale-105">
               <Play className="h-8 w-8 text-primary-foreground ml-1" />
-            </motion.div>
+            </div>
           </div>
 
           {/* Video Title */}

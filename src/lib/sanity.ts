@@ -158,4 +158,12 @@ export const queries = {
     genre,
     description
   }`,
+
+  siteSettings: `*[_id == "siteSettings"][0] {
+    hero,
+    promoSections,
+    storyParagraphs,
+    contact,
+    socials
+  }`,
 };

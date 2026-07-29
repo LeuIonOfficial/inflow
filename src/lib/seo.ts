@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { type SiteSettings } from "@/lib/schemas/site-settings";
 
 export interface SEOProps {
   title: string;
@@ -116,29 +117,27 @@ export function generateJSONLD(data: any) {
   };
 }
 
-// Common JSON-LD schemas
-export const organizationSchema = {
-  "@type": "MusicGroup",
-  name: "INFLOW",
-  description:
-    "Experience the raw energy and powerful sound of INFLOW, Moldova's premier rock band.",
-  url: "https://inflow.md",
-  sameAs: [
-    "https://facebook.com/inflow.band",
-    "https://twitter.com/inflow_band",
-    "https://instagram.com/inflow.band",
-    "https://youtube.com/inflow.band",
-  ],
-  genre: "Rock",
-  foundingDate: "2018",
-  foundingLocation: {
-    "@type": "Place",
-    name: "Chișinău, Moldova",
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+373-22-123-456",
-    contactType: "booking",
-    email: "booking@inflow.md",
-  },
-};
+// Common JSON-LD schemas — contact/social fields are sourced from the same
+// siteSettings used by the footer and contact page, so they can't drift.
+export function buildOrganizationSchema(siteSettings: SiteSettings) {
+  return {
+    "@type": "MusicGroup",
+    name: "INFLOW",
+    description:
+      "Experience the raw energy and powerful sound of INFLOW, Moldova's premier rock band.",
+    url: "https://inflow.md",
+    sameAs: siteSettings.socials.map((social) => social.url),
+    genre: "Rock",
+    foundingDate: "2018",
+    foundingLocation: {
+      "@type": "Place",
+      name: siteSettings.contact.location,
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: siteSettings.contact.phone,
+      contactType: "booking",
+      email: siteSettings.contact.email,
+    },
+  };
+}

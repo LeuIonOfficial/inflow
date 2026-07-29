@@ -12,7 +12,12 @@ import { Footer } from "@/components/layout/footer";
 import { AudioProvider } from "@/components/audio/audio-context";
 import { GlobalAudioPlayer } from "@/components/audio/global-player";
 import { ClientOnly } from "@/components/client-only";
-import { generateSEO, generateJSONLD, organizationSchema } from "@/lib/seo";
+import {
+  generateSEO,
+  generateJSONLD,
+  buildOrganizationSchema,
+} from "@/lib/seo";
+import { getSiteSettings } from "@/lib/api/client";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -58,7 +63,10 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = await getMessages();
+  const [messages, siteSettings] = await Promise.all([
+    getMessages(),
+    getSiteSettings(),
+  ]);
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -66,7 +74,9 @@ export default async function LocaleLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(generateJSONLD(organizationSchema)),
+            __html: JSON.stringify(
+              generateJSONLD(buildOrganizationSchema(siteSettings))
+            ),
           }}
         />
       </head>
@@ -78,14 +88,17 @@ export default async function LocaleLayout({
           <div suppressHydrationWarning>
             <ThemeProvider
               attribute="class"
-              defaultTheme="system"
-              enableSystem
+              defaultTheme="dark"
+              enableSystem={false}
               disableTransitionOnChange
             >
               <AudioProvider>
                 <Navbar />
                 <main className="flex-1">{children}</main>
-                <Footer />
+                <Footer
+                  contact={siteSettings.contact}
+                  socials={siteSettings.socials}
+                />
                 <ClientOnly>
                   <GlobalAudioPlayer />
                 </ClientOnly>

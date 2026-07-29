@@ -87,27 +87,22 @@ export function FestivalGallery({ festival }: FestivalGalleryProps) {
         {festival.photos.map((photo, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            whileHover={{ scale: 1.02 }}
-            className="relative aspect-[4/3] cursor-pointer group overflow-hidden rounded-lg"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: index * 0.05 }}
+            className="relative aspect-[4/3] cursor-pointer overflow-hidden rounded-lg"
             onClick={() => openLightbox(index)}
           >
             <EnhancedImage
               src={photo.url}
               alt={photo.caption || `${festival.name} photo ${index + 1}`}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              className="w-full h-full object-cover"
               aspectRatio="4/3"
-              showHoverEffect={false}
             />
 
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
-
-            {/* Caption overlay */}
+            {/* Caption */}
             {photo.caption && (
-              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
                 <p className="text-white text-sm font-medium">
                   {photo.caption}
                 </p>
@@ -184,7 +179,6 @@ export function FestivalGallery({ festival }: FestivalGalleryProps) {
                       }
                       className="max-w-full max-h-full object-contain"
                       aspectRatio="auto"
-                      showHoverEffect={false}
                     />
                   </motion.div>
                 </AnimatePresence>

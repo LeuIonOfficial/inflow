@@ -95,7 +95,6 @@ export function PromoSection({
           alt={title}
           className="w-full h-full"
           aspectRatio="auto"
-          showHoverEffect={true}
         />
       </motion.div>
     );
@@ -124,10 +123,10 @@ export function PromoSection({
       </p>
 
       <div className="pt-4">
-        <Button asChild size="lg" className="group">
+        <Button asChild size="lg">
           <Link href={ctaHref}>
             {ctaText}
-            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
       </div>
@@ -160,10 +159,10 @@ export function PromoSection({
             </p>
 
             <div className="pt-4">
-              <Button asChild size="lg" className="group">
+              <Button asChild size="lg">
                 <Link href={ctaHref}>
                   {ctaText}
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
             </div>

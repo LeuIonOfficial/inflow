@@ -123,7 +123,6 @@ function FestivalHero({ festival }: { festival: Festival }) {
                 alt={festival.name}
                 className="w-full h-full object-cover"
                 aspectRatio="auto"
-                showHoverEffect={false}
                 priority
               />
             </div>
@@ -139,6 +138,8 @@ function FestivalDescription({ festival }: { festival: Festival }) {
   const descriptionParagraphs = festival.descriptionMD
     .split("\n\n")
     .filter((p) => p.trim());
+
+  if (descriptionParagraphs.length === 0) return null;
 
   return (
     <motion.div
@@ -315,38 +316,32 @@ function OtherFestivals({ festivals }: { festivals: Festival[] }) {
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {festivals.slice(0, 3).map((festival) => (
-          <motion.div
+          <Link
             key={festival.slug}
-            whileHover={{ scale: 1.02, y: -4 }}
-            transition={{ duration: 0.2 }}
+            href={`/portfolio/festivals/${festival.slug}`}
           >
-            <Link href={`/portfolio/festivals/${festival.slug}`}>
-              <Card className="overflow-hidden group cursor-pointer h-full">
-                {festival.photos[0] && (
-                  <div className="relative aspect-[16/10]">
-                    <EnhancedImage
-                      src={festival.photos[0].url}
-                      alt={festival.name}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      aspectRatio="auto"
-                      showHoverEffect={false}
-                    />
-                  </div>
-                )}
-                <CardContent className="p-4">
-                  <h4 className="font-semibold group-hover:text-primary transition-colors mb-1">
-                    {festival.name}
-                  </h4>
-                  <p className="text-sm text-muted-foreground">
-                    {festival.location.city}, {festival.location.country}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {formatDate(festival.date)}
-                  </p>
-                </CardContent>
-              </Card>
-            </Link>
-          </motion.div>
+            <Card className="overflow-hidden cursor-pointer h-full transition-shadow hover:shadow-md">
+              {festival.photos[0] && (
+                <div className="relative aspect-[16/10]">
+                  <EnhancedImage
+                    src={festival.photos[0].url}
+                    alt={festival.name}
+                    className="w-full h-full object-cover"
+                    aspectRatio="auto"
+                  />
+                </div>
+              )}
+              <CardContent className="p-4">
+                <h4 className="font-semibold mb-1">{festival.name}</h4>
+                <p className="text-sm text-muted-foreground">
+                  {festival.location.city}, {festival.location.country}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {formatDate(festival.date)}
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
         ))}
       </div>
     </motion.div>
@@ -430,9 +425,9 @@ export default function FestivalPage() {
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <Button variant="ghost" asChild className="group">
+          <Button variant="ghost" asChild>
             <Link href="/portfolio/festivals">
-              <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
+              <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Festivals
             </Link>
           </Button>
